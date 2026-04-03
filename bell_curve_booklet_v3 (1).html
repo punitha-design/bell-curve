@@ -1,0 +1,299 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#f0ebe0;font-family:'Lora',serif;}
+.shell{max-width:780px;margin:0 auto;background:#f0ebe0;}
+.topstrip{background:#1c1209;padding:8px 20px;display:flex;align-items:center;justify-content:space-between;}
+.strip-title{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:#c8a96e;text-align:center;flex:1;}
+.strip-pg{font-family:'DM Mono',monospace;font-size:9px;color:rgba(200,169,110,0.5);letter-spacing:0.1em;}
+.pips{display:flex;gap:8px;justify-content:center;align-items:center;padding:10px 0;background:#e8e2d4;border-bottom:1px solid rgba(28,18,9,0.15);}
+.pip{width:8px;height:8px;border-radius:50%;background:rgba(28,18,9,0.2);cursor:pointer;transition:all 0.2s;border:none;}
+.pip.on{background:#1c1209;transform:scale(1.25);}
+.pages{position:relative;overflow:hidden;}
+.page{display:none;animation:slideIn 0.3s ease;}
+.page.active{display:block;}
+@keyframes slideIn{from{opacity:0;transform:translateX(18px);}to{opacity:1;transform:translateX(0);}}
+.nav-row{display:flex;gap:12px;padding:14px 16px;background:#e8e2d4;border-top:2px solid #1c1209;}
+.nav-btn{flex:1;padding:14px 0;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;border:1.5px solid #1c1209;background:#1c1209;color:#f0ebe0;cursor:pointer;border-radius:3px;transition:all 0.15s;}
+.nav-btn:hover{background:#3a2a12;}
+.nav-btn:disabled{background:#e8e2d4;color:rgba(28,18,9,0.3);border-color:rgba(28,18,9,0.2);cursor:default;}
+.nav-btn.ghost{background:transparent;color:#1c1209;}
+.nav-btn.ghost:hover{background:rgba(28,18,9,0.07);}
+.cover{padding:0 0 4px;}
+.masthead-wrap{padding:18px 20px 14px;border-bottom:3px double #1c1209;text-align:center;}
+.masthead{font-family:'UnifrakturMaguntia',serif;font-size:2.8rem;color:#1c1209;line-height:1;}
+.dateline{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.16em;color:rgba(28,18,9,0.45);margin-top:6px;}
+.cover-inner{padding:16px 20px 20px;}
+.cover-hl{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;line-height:1.2;text-align:center;margin-bottom:8px;color:#1c1209;}
+.cover-deck{font-family:'Lora',serif;font-style:italic;font-size:0.9rem;text-align:center;color:rgba(28,18,9,0.6);line-height:1.65;margin-bottom:18px;}
+.cover-band{background:#8b1a1a;color:#f0ebe0;padding:10px 16px;margin-bottom:18px;}
+.cover-band-lbl{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;opacity:0.7;margin-bottom:4px;}
+.cover-band-txt{font-family:'Lora',serif;font-size:0.87rem;line-height:1.55;}
+.toc-lbl{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(28,18,9,0.4);margin-bottom:8px;}
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(28,18,9,0.18);}
+.toc-cell{padding:11px 13px;cursor:pointer;border-right:1px solid rgba(28,18,9,0.18);border-bottom:1px solid rgba(28,18,9,0.18);transition:background 0.15s;}
+.toc-cell:hover{background:#e0d9cc;}
+.toc-cell:nth-child(even){border-right:none;}
+.toc-cell:nth-child(5),.toc-cell:nth-child(6){border-bottom:none;}
+.toc-n{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.12em;color:#8b1a1a;margin-bottom:3px;}
+.toc-t{font-family:'Playfair Display',serif;font-size:0.82rem;font-weight:700;color:#1c1209;line-height:1.3;}
+.art{padding:18px 20px 24px;}
+.sec-flag{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.2em;text-transform:uppercase;display:inline-block;padding:2px 9px;margin-bottom:10px;background:#1c1209;color:#f0ebe0;}
+.sec-flag.r{background:#8b1a1a;}
+.art-hl{font-family:'Playfair Display',serif;font-weight:900;font-size:1.55rem;line-height:1.2;color:#1c1209;border-bottom:2px solid #1c1209;padding-bottom:8px;margin-bottom:5px;}
+.art-by{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.1em;color:rgba(28,18,9,0.4);margin-bottom:14px;}
+.cols{column-count:2;column-gap:18px;column-rule:1px solid rgba(28,18,9,0.15);}
+.cols p{font-family:'Lora',serif;font-size:0.88rem;line-height:1.75;color:rgba(28,18,9,0.82);margin-bottom:0.8rem;break-inside:avoid;}
+.pq{font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;line-height:1.5;border-top:2.5px solid #1c1209;border-bottom:1px solid #1c1209;padding:10px 0;margin:12px 0;text-align:center;column-span:all;color:#1c1209;}
+.stats-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;}
+.stat-b{background:#1c1209;padding:14px;text-align:center;}
+.stat-n{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:#c8a96e;}
+.stat-l{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(200,169,110,0.65);margin-top:4px;}
+.rev{border:1px solid rgba(28,18,9,0.18);margin-top:12px;background:#e8e2d4;cursor:pointer;transition:background 0.15s;}
+.rev:hover{background:#e0d9cc;}
+.rev-hd{padding:11px 14px;display:flex;justify-content:space-between;align-items:center;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:#1c1209;}
+.arr{transition:transform 0.25s;font-size:11px;}
+.rev-body{display:none;padding:0 14px 12px;font-family:'Lora',serif;font-size:0.85rem;line-height:1.65;color:rgba(28,18,9,0.78);border-top:1px solid rgba(28,18,9,0.13);}
+.rev-body.open{display:block;}
+.chart-pg{padding:18px 20px 20px;}
+.ch-wrap{position:relative;height:190px;}
+.ch-note{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.08em;color:rgba(28,18,9,0.38);margin-top:6px;}
+.legend{display:flex;gap:16px;justify-content:center;margin-bottom:12px;flex-wrap:wrap;}
+.leg-item{font-family:'DM Mono',monospace;font-size:9px;display:flex;align-items:center;gap:5px;color:rgba(28,18,9,0.7);}
+.leg-sq{width:10px;height:10px;border-radius:2px;display:inline-block;}
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+.verd{padding:18px 20px 24px;}
+.vcard{border:1px solid rgba(28,18,9,0.18);padding:12px 14px;margin-bottom:10px;background:#e8e2d4;}
+.vcard-lbl{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:5px;}
+.vcard-lbl.pro{color:#8b1a1a;}
+.vcard-lbl.con{color:#2a5c2a;}
+.vcard-txt{font-family:'Lora',serif;font-size:0.87rem;line-height:1.6;color:rgba(28,18,9,0.82);}
+.close-pg{background:#1c1209;padding:28px 20px;text-align:center;}
+.close-mast{font-family:'UnifrakturMaguntia',serif;font-size:1.6rem;color:#c8a96e;margin-bottom:14px;}
+.close-q{font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;color:#f0ebe0;line-height:1.6;border-top:1px solid rgba(200,169,110,0.3);border-bottom:1px solid rgba(200,169,110,0.3);padding:14px 8px;margin-bottom:18px;}
+.close-tag{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(200,169,110,0.45);}
+</style>
+
+<div class="shell">
+  <div class="topstrip">
+    <div class="strip-title">The Academic Gazette — Special Investigation</div>
+    <div class="strip-pg" id="pgLabel">1 / 6</div>
+  </div>
+  <div class="pips" id="pipRow"></div>
+
+  <div class="pages">
+
+    <div class="page active" id="pg0">
+      <div class="cover">
+        <div class="masthead-wrap">
+          <div class="masthead">The Academic Gazette</div>
+          <div class="dateline">Special Investigation &nbsp;·&nbsp; Grading &amp; Power &nbsp;·&nbsp; Student Edition</div>
+        </div>
+        <div class="cover-inner">
+          <div class="cover-hl">The Bell Curve Was Never About Fairness</div>
+          <div class="cover-deck">How universities quietly control who succeeds — and why the distribution looks identical, every single semester.</div>
+          <div class="cover-band">
+            <div class="cover-band-lbl">Theory under investigation</div>
+            <div class="cover-band-txt">Relative grading, hidden moderation, and the engineered scarcity of academic success. Is the curve a tool of fairness — or control?</div>
+          </div>
+          <div class="toc-lbl">Contents — tap any section to jump there</div>
+          <div class="toc-grid">
+            <div class="toc-cell" onclick="goTo(1)"><div class="toc-n">§ 01</div><div class="toc-t">The Pattern Nobody Talks About</div></div>
+            <div class="toc-cell" onclick="goTo(2)"><div class="toc-n">§ 02</div><div class="toc-t">Protecting Prestige</div></div>
+            <div class="toc-cell" onclick="goTo(3)"><div class="toc-n">§ 03</div><div class="toc-t">The Rank Trap &amp; The Data</div></div>
+            <div class="toc-cell" onclick="goTo(4)"><div class="toc-n">§ 04</div><div class="toc-t">Moderation: Behind Closed Doors</div></div>
+            <div class="toc-cell" onclick="goTo(5)"><div class="toc-n">§ 05</div><div class="toc-t">The Counter-Argument</div></div>
+            <div class="toc-cell" onclick="goTo(5)"><div class="toc-n">§ 06</div><div class="toc-t">The Final Question</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="pg1">
+      <div class="art">
+        <div class="sec-flag">Investigation § 01</div>
+        <div class="art-hl">The Pattern Nobody Talks About</div>
+        <div class="art-by">By a student who noticed &nbsp;·&nbsp; Every semester, without fail</div>
+        <div class="cols">
+          <p>You study harder than ever. You walk out of the exam feeling confident. Everyone around you says the paper was manageable. Yet when results come back, the outcome feels strangely familiar.</p>
+          <p>A small number of students receive top marks. The majority are compressed into the middle. The rest fall below. And when you look back across semester after semester — different students, different papers — the shape is always the same.</p>
+          <div class="pq">"Even when a cohort performs exceptionally well, the distribution barely shifts. At what point does this stop looking like coincidence?"</div>
+          <p>This is the question at the heart of this investigation. Not whether the system is hard, but whether the outcome is predetermined. Whether the curve isn't reflecting performance — but producing it.</p>
+          <p>Universities present themselves as neutral. Effort leads to results. But what if that story was constructed to keep you from asking the right questions?</p>
+        </div>
+        <div class="rev" onclick="tog(this)">
+          <div class="rev-hd"><span>What exactly is the bell curve?</span><span class="arr">▶</span></div>
+          <div class="rev-body">A bell curve in grading means scores are forced to cluster around an average, with very few at the top and bottom. It ensures only a fixed proportion of students can ever achieve the highest grades — regardless of absolute performance.</div>
+        </div>
+        <div class="rev" onclick="tog(this)">
+          <div class="rev-hd"><span>Is this used in Singapore universities?</span><span class="arr">▶</span></div>
+          <div class="rev-body">Yes. NUS, NTU, and SMU all use forms of moderated or relative grading. NUS's policy explicitly targets grade distributions across cohorts — meaning the proportion of As is managed, not just measured.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="pg2">
+      <div class="art">
+        <div class="sec-flag r">Investigation § 02</div>
+        <div class="art-hl">What Institutions Are Really Protecting</div>
+        <div class="art-by">The economics of academic prestige</div>
+        <div class="cols">
+          <p>There is a straightforward motive for limiting top grades: credential value. Degrees only carry weight because they are scarce. If everyone got an A, employers couldn't differentiate — and the institution's status would erode.</p>
+          <p>This is not a conspiracy theory. It is how credential markets work. Universities are, among other things, ranking machines. Their social function depends on producing hierarchy.</p>
+          <div class="pq">"Excellence must remain scarce to remain meaningful. The curve enforces this without ever saying so."</div>
+          <p>The bell curve serves this function quietly. Rather than announcing "only 10% can succeed," it presents a statistical apparatus that appears neutral and scientific. Students don't see a quota — they see a distribution.</p>
+          <p>Institutions benefit doubly: graduates are sorted for employers, and failure never looks institutional — it always looks like individual underperformance.</p>
+        </div>
+        <div class="stats-row">
+          <div class="stat-b"><div class="stat-n">~10%</div><div class="stat-l">Typical A-grade allocation under relative grading</div></div>
+          <div class="stat-b"><div class="stat-n">Fixed</div><div class="stat-l">Proportion of top grades regardless of cohort ability</div></div>
+        </div>
+        <div class="rev" style="margin-top:12px;" onclick="tog(this)">
+          <div class="rev-hd"><span>Do institutions admit this openly?</span><span class="arr">▶</span></div>
+          <div class="rev-body">Rarely. Most universities describe grading policies as ensuring "consistency and fairness across cohorts." The language of standardisation obscures what is, functionally, a cap on success rates. Internal grade distribution targets are almost never published for students to see.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="pg3">
+      <div class="chart-pg">
+        <div class="sec-flag">Investigation § 03</div>
+        <div class="art-hl" style="font-size:1.3rem;">The Rank Trap &amp; The Data</div>
+        <div class="art-by" style="margin-bottom:12px;">Same cohort, two different systems — drastically different outcomes</div>
+        <div class="legend">
+          <span class="leg-item"><span class="leg-sq" style="background:#2a5c2a;"></span>Absolute — everyone who earns it, gets it</span>
+          <span class="leg-item"><span class="leg-sq" style="background:#8b1a1a;"></span>Relative — your rank decides your grade</span>
+        </div>
+        <div class="chart-grid">
+          <div>
+            <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(28,18,9,0.5);margin-bottom:6px;text-align:center;">Absolute grading</div>
+            <div class="ch-wrap"><canvas id="cAbs"></canvas></div>
+          </div>
+          <div>
+            <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(28,18,9,0.5);margin-bottom:6px;text-align:center;">Bell curve (relative)</div>
+            <div class="ch-wrap"><canvas id="cRel"></canvas></div>
+          </div>
+        </div>
+        <div class="ch-note">Hypothetical cohort of 100 students. Same raw scores — different grading system, different life outcomes.</div>
+        <div style="margin-top:14px;">
+          <p style="font-family:'Lora',serif;font-size:0.88rem;line-height:1.75;color:rgba(28,18,9,0.82);margin-bottom:0.8rem;">Under absolute grading, your grade reflects what you know. Score 75 and you get a B, always. Under relative grading, your grade reflects where you land in the cohort — score 75 when the top student scored 76, and you might still get a C.</p>
+          <p style="font-family:'Lora',serif;font-size:0.88rem;line-height:1.75;color:rgba(28,18,9,0.82);">The critical difference: relative grading means not everyone can succeed, even if everyone performs well. The system structurally requires losers.</p>
+        </div>
+        <div class="rev" onclick="tog(this)">
+          <div class="rev-hd"><span>So what actually changes your grade?</span><span class="arr">▶</span></div>
+          <div class="rev-body">Three things matter more than your raw score: (1) how classmates performed relative to you, (2) how the module coordinator sets grade boundaries after seeing the distribution, and (3) moderation adjustments made behind closed doors. You can improve your knowledge and still get the same grade if the cohort improves equally.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="pg4">
+      <div class="art">
+        <div class="sec-flag">Investigation § 04</div>
+        <div class="art-hl">Moderation: Behind Closed Doors</div>
+        <div class="art-by">The process students never see</div>
+        <div class="cols">
+          <p>After you submit your paper, a second process begins — one you will never witness. Lecturers, moderation committees, and course coordinators review the raw score distribution and adjust grade boundaries. In some cases, entire mark scales are shifted.</p>
+          <p>Students are never shown the raw score distributions. They are never told where the grade cutoff was set or why it sits where it does. The adjusted results appear as final, authoritative, objective.</p>
+          <div class="pq">"The adjustments happen behind closed doors. What emerges is presented as truth."</div>
+          <p>If moderation truly responded to cohort ability, we would sometimes see a semester where far more students received top grades. We do not. The shape is preserved, semester after semester, year after year.</p>
+          <p>The defender's answer is that this corrects for paper difficulty. But critics note the outcome is always the same: the distribution matches the target shape regardless of actual cohort performance.</p>
+        </div>
+        <div class="rev" onclick="tog(this)">
+          <div class="rev-hd"><span>Can students challenge their moderated grade?</span><span class="arr">▶</span></div>
+          <div class="rev-body">In most Singapore universities, students can appeal on grounds of marking error — but not on the grounds of disagreeing with moderation decisions. Moderation itself is treated as an internal academic judgement not subject to student scrutiny. This structural opacity is precisely what the theory highlights.</div>
+        </div>
+        <div class="rev" onclick="tog(this)">
+          <div class="rev-hd"><span>Is this unique to Singapore?</span><span class="arr">▶</span></div>
+          <div class="rev-body">No — relative grading and post-exam moderation are common worldwide. However, the degree of opacity varies. Some institutions publish grade distribution statistics; others do not. The practice is global; the transparency is not.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="pg5">
+      <div class="verd">
+        <div class="sec-flag r">The Verdict § 05 — 06</div>
+        <div class="art-hl" style="font-size:1.3rem;">The Counter-Argument &amp; The Final Question</div>
+        <div class="art-by" style="margin-bottom:14px;">What defenders say, what critics insist, and what you must decide</div>
+        <div class="vcard">
+          <div class="vcard-lbl con">Defence — standardisation, not suppression</div>
+          <div class="vcard-txt">Without relative grading, easier exams would inflate grades unfairly. The bell curve ensures results are comparable across different years and paper difficulties — it levels the playing field across cohorts.</div>
+        </div>
+        <div class="vcard">
+          <div class="vcard-lbl pro">Critique — the outcome is always predetermined</div>
+          <div class="vcard-txt">If moderation truly responded to cohort ability, distributions would shift when cohorts are stronger. They don't. The consistency of the shape across years suggests the distribution is a target, not a result.</div>
+        </div>
+        <div class="vcard">
+          <div class="vcard-lbl con">Defence — cognitive bias explains the pattern</div>
+          <div class="vcard-txt">Students notice unfair-seeming patterns more than fair ones. Natural human performance variation does produce bell-shaped distributions in large populations — this may simply be what performance looks like.</div>
+        </div>
+        <div class="vcard">
+          <div class="vcard-lbl pro">Critique — the system produces belief in itself</div>
+          <div class="vcard-txt">Students stop questioning the grade and start questioning themselves. "Maybe I'm just not an A student." The system's greatest achievement may be making its own logic completely invisible.</div>
+        </div>
+      </div>
+      <div class="close-pg">
+        <div class="close-mast">The Academic Gazette</div>
+        <div class="close-q">"The next time you see your results — don't just ask whether you did well enough.<br>Ask who decided what 'well enough' means, and why you'll never see the raw numbers."</div>
+        <div class="close-tag">— End of Investigation —</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="nav-row">
+    <button class="nav-btn ghost" id="prevBtn" onclick="changePage(-1)" disabled>&#8592;&nbsp; Previous page</button>
+    <button class="nav-btn" id="nextBtn" onclick="changePage(1)">Next page &nbsp;&#8594;</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+var cur=0,tot=6,chartsBuilt=false;
+function buildPips(){
+  var r=document.getElementById('pipRow');r.innerHTML='';
+  for(var i=0;i<tot;i++){
+    var p=document.createElement('button');
+    p.className='pip'+(i===cur?' on':'');
+    (function(idx){p.onclick=function(){goTo(idx);};})(i);
+    r.appendChild(p);
+  }
+}
+function sync(){
+  document.querySelectorAll('.pip').forEach(function(p,i){p.className='pip'+(i===cur?' on':'');});
+  document.getElementById('pgLabel').textContent=(cur+1)+' / '+tot;
+  document.getElementById('prevBtn').disabled=cur===0;
+  document.getElementById('nextBtn').disabled=cur===tot-1;
+  if(cur===3&&!chartsBuilt)setTimeout(buildCharts,80);
+}
+function goTo(n){
+  document.getElementById('pg'+cur).classList.remove('active');
+  cur=Math.max(0,Math.min(tot-1,n));
+  document.getElementById('pg'+cur).classList.add('active');
+  sync();
+}
+function changePage(d){goTo(cur+d);}
+function tog(box){
+  var body=box.querySelector('.rev-body');
+  var arr=box.querySelector('.arr');
+  var open=body.classList.toggle('open');
+  arr.style.transform=open?'rotate(90deg)':'rotate(0)';
+}
+function buildCharts(){
+  chartsBuilt=true;
+  var ink='#1c1209',muted='rgba(28,18,9,0.12)';
+  var make=function(id,data,col){
+    new Chart(document.getElementById(id),{
+      type:'bar',
+      data:{labels:['F','D','C','B','A'],datasets:[{data:data,backgroundColor:col,borderWidth:0,borderRadius:3}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{
+        x:{ticks:{color:ink,font:{size:10}},grid:{color:muted},border:{color:muted}},
+        y:{ticks:{color:ink,font:{size:10},maxTicksLimit:5},grid:{color:muted},border:{color:muted},title:{display:true,text:'Students (%)',color:ink,font:{size:9}}}
+      }}
+    });
+  };
+  make('cAbs',[4,12,28,38,18],'#2a5c2a');
+  make('cRel',[10,20,40,20,10],'#8b1a1a');
+}
+buildPips();sync();
+</script>
